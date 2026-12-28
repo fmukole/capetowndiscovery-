@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Cape Town Discovery">
+<title>Cape Town Discovery</title>
+<rect width="512" height="512" rx="112" fill="#00183a"></rect>
+<path d="M70 290L150 246Q172 208 200 212L232 246L270 190L292 168H386L414 180L440 214L462 250L478 290Z" fill="#ffffff" transform="translate(-18 -6)"></path>
+<path d="M92 336Q180 304 256 332T420 322" fill="none" stroke="#00c0f0" stroke-width="22" stroke-linecap="round"></path>
+<path d="M112 376Q190 346 262 372T400 362" fill="none" stroke="#f0b000" stroke-width="22" stroke-linecap="round"></path>
+</svg>

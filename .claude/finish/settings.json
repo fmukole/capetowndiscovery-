@@ -1,0 +1,11 @@
+{
+  "site": "https://capetowndiscovery.com",
+  "name": "Cape Town Discovery",
+  "note": "site is the real address (owner, 28 December 2026). Paste the full address of each social page, and the WhatsApp number as +27…; empty ones are not shown. Then run node .claude/build-all.js",
+  "instagram": "",
+  "facebook": "",
+  "tiktok": "",
+  "whatsapp": "(+27) 786 689 387",
+  "phone": "(+27) 786 689 387",
+  "email": "info@capetowndiscovery.com"
+}

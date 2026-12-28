@@ -1,0 +1,13 @@
+# notes for the owner, not for the public
+*.md
+.claude/launch.json*
+.claude/settings.local.json
+.claude/carve-frame.js
+# old films that no page shows
+video/hero-*
+video/experience.mp4
+# private or temporary
+.env*
+*.key
+admin.json
+node_modules/

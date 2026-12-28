@@ -1,0 +1,43 @@
+# The same addresses and protections as server/index.js, for a plain web host (Apache or LiteSpeed)
+Options -Indexes
+DirectorySlash Off
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+
+RewriteEngine On
+
+# working files are never handed out
+RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
+RewriteRule ^(server|node_modules)(/|$) - [R=404,L]
+RewriteRule (\.md|^package(-lock)?\.json)$ - [R=404,L,NC]
+
+# one address: https://capetowndiscovery.com
+RewriteCond %{HTTP_HOST} ^www\.capetowndiscovery\.com$ [NC]
+RewriteRule ^ https://capetowndiscovery.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^capetowndiscovery\.com$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://capetowndiscovery.com%{REQUEST_URI} [R=301,L]
+
+# /tours/ and /tours both open tours.html
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+[^/])$ /$1.html [L]
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.(webp|jpe?g|png|svg|woff2|mp4)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(html|css|js|xml|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml application/xml application/manifest+json
+</IfModule>

@@ -1,0 +1,30 @@
+/* The search results page (search.html). Result cards (.fd-*) are in header.css, chips (.cd-chips) in directory.css. */
+.sr-head { padding: 56px 0 10px; background: var(--mist); }
+.sr-head h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h1); line-height: var(--lh-h1); color: var(--navy-900); overflow-wrap: anywhere; }
+.sr-form { max-width: 760px; margin-top: 22px; }
+.sr-body { padding: 30px 0 90px; min-height: 46vh; }
+.sr-tools { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; }
+.sr-tools .cd-chips { margin: 0; }
+.sr-tools .cd-chips button { background: var(--cyan-100); }
+.sr-tools .cd-chips button[aria-pressed="true"] { background: var(--blue-600); }
+.sr-tools .cd-chips span { font-weight: 400; }
+.sr-picks { display: flex; flex-wrap: wrap; gap: 12px; }
+.sr-picks label { display: grid; gap: 4px; font-size: var(--fs-caption); font-weight: 600; color: var(--ink-600); }
+.sr-picks select { min-width: 180px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-md); background: #fff; color: var(--ink); font-family: var(--font-body); font-size: var(--fs-link); }
+.sr-count { margin-top: 20px; color: var(--ink-600); }
+.sr-count:empty { display: none; }
+.sr .fd-group { margin-top: 34px; }
+.sr .fd-group > h2 { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h2); line-height: var(--lh-h2); color: var(--navy-900); }
+.sr .fd-list { gap: 14px; }
+.sr .fd-hit { grid-template-columns: 124px minmax(0, 1fr); padding: 10px; border: 1px solid var(--line); background: #fff; }
+.sr .fd-hit:hover { border-color: var(--blue-600); }
+.sr .fd-hit img, .sr .fd-blank { width: 124px; height: 100%; min-height: 104px; max-height: 132px; }
+.sr .fd-tags b { display: inline-block; margin-right: 8px; color: var(--blue-600); font-weight: 600; }
+.fd-more { margin-top: 18px; padding: 11px 22px; border: 1px solid var(--blue-600); border-radius: var(--radius-pill); background: #fff; color: var(--blue-600); font-family: var(--font-body); font-size: var(--fs-button); font-weight: 600; cursor: pointer; }
+.fd-more:hover { background: var(--blue-600); color: #fff; }
+@media (max-width: 640px) {
+  .sr-head { padding: 36px 0 6px; }
+  .sr-picks { width: 100%; }
+  .sr-picks label { flex: 1 1 140px; }
+  .sr-picks select { min-width: 0; width: 100%; }
+}

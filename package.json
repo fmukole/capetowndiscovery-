@@ -1,0 +1,7 @@
+{
+  "name": "discovery-cape-town",
+  "private": true,
+  "description": "The website and its business registration. Nothing to install.",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server/index.js", "build": "node .claude/build-all.js" }
+}

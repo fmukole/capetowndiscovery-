@@ -1,0 +1,43 @@
+/* Shared footer, all pages */
+
+/* ---------- Footer ---------- */
+footer.fx { position: relative; isolation: isolate; overflow: hidden; padding: clamp(40px, 6vw, 84px) 16px; background: var(--navy-900); color: rgba(255,255,255,.9); }
+.fx-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; z-index: -2; }
+footer.fx::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(0,16,40,.05), rgba(0,16,40,.4)); }
+.fx-panel.container { max-width: 1140px; padding: 44px 48px 24px; border-radius: var(--radius-xl); background: rgba(8,28,52,.86); border: 1px solid rgba(255,255,255,.18); }
+.fx-grid { display: grid; grid-template-columns: 1.9fr 1fr 1fr 1fr; gap: 36px; }
+.fx-brand p { max-width: 320px; margin-top: 14px; }
+.fx-contact { display: grid; gap: 8px; font-size: var(--fs-link); font-weight: 500; line-height: var(--lh-link); overflow-wrap: anywhere; }
+.fx-head { color: rgba(255,255,255,.85); font-size: var(--fs-caption); font-weight: 600; margin-bottom: 16px; }
+.fx ul { list-style: none; }
+.fx li { margin-bottom: 8px; }
+.fx li a { font-size: var(--fs-link); font-weight: 500; line-height: var(--lh-link); }
+.fx a:hover { color: var(--amber-500); }
+.fx-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.2); font-size: var(--fs-caption); }
+.fx .affiliate-note { margin-top: 14px; color: rgba(255,255,255,.75); }
+
+@media (max-width: 960px) {
+  .fx-grid { grid-template-columns: 1fr 1fr; }
+  .fx-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .fx-panel.container { padding: 28px 22px 20px; }
+}
+
+/* The footer in the colour of the page: the box stays blue, Table Mountain on top: every inner page whose heading ends with the mountain line */
+footer.fx--tone { padding-top: calc(clamp(70px, 11vw, 160px) + 28px); background: linear-gradient(var(--end, var(--tint)) 0 clamp(70px, 11vw, 160px), var(--head) 0); color: var(--navy-900); }
+footer.fx--tone::before { display: none; }
+.fx-range { position: absolute; top: 1px; left: 0; z-index: -1; display: block; width: 100%; height: clamp(70px, 11vw, 160px); }
+.fx-range path { fill: var(--head); }
+.fx--tone .fx-panel.container { background: var(--navy-900); border-color: transparent; box-shadow: var(--shadow-card-hover); color: rgba(255,255,255,.9); }
+.next-step.next-step--tone { background: var(--tint); color: var(--navy-900); padding-bottom: clamp(28px, 3vw, 44px); }
+.next-step.next-step--tone::before { display: none; }
+.next-step.next-step--tone .container h2 { color: var(--navy-900); }
+
+/* Share blocks in the footer */
+.fx-share { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 30px; }
+.fx-share .fx-head { margin: 0; }
+.fx-share .sb a, .fx-share .sb button { width: 44px; height: 44px; }
+.fx-share .sb svg { width: 24px; height: 24px; }
+.fx-share + .fx-bottom { margin-top: 24px; }
+@media (max-width: 480px) { .fx-share .sb { width: 100%; } .fx-share .sb a, .fx-share .sb button { flex: 1 1 0; width: auto; min-width: 0; height: 40px; } .fx-share .sb svg { width: 20px; height: 20px; } }

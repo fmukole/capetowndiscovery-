@@ -1,0 +1,24 @@
+/* Beyond the Cape page only */
+#south-africa, #around-south-africa, #zimbabwe, #namibia, #before-you-go { scroll-margin-top: 60px; }
+.fr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 40px; margin-top: 32px; }
+.fr-place { scroll-margin-top: 130px; }
+.fr-place img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; }
+.fr-place:first-child:nth-last-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 40px; align-content: center; }
+.fr-place:first-child:nth-last-child(odd) img { grid-row: 1 / span 6; }
+.fr-place:first-child:nth-last-child(odd) h3 { margin-top: 0; align-self: end; }
+.fr-place h3 { margin: 20px 0 8px; font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 400; line-height: var(--lh-h2); }
+.fr-place dl { margin: 16px 0 12px; border-top: 1px solid var(--line); }
+.fr-place dl div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.fr-place dt { font-weight: 500; color: var(--navy-900); }
+.fr-note { align-self: center; padding: 34px 36px; border-radius: 18px; background: #fff; }
+.fr-note h3 { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 400; line-height: var(--lh-h2); }
+.fr-note p { margin: 10px 0 14px; }
+.fr-list { margin-top: 24px; padding-left: 20px; }
+.fr-list li { padding: 8px 0 8px 4px; }
+.fr-list li::marker { color: var(--red-600); }
+@media (max-width: 800px) {
+  .fr-grid, .fr-place:first-child:nth-last-child(odd) { grid-template-columns: minmax(0, 1fr); }
+  .fr-place:first-child:nth-last-child(odd) img { grid-row: auto; }
+  .fr-place:first-child:nth-last-child(odd) h3 { margin-top: 20px; }
+  .fr-note { padding: 26px 22px; }
+}
