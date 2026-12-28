@@ -14,7 +14,7 @@ Promise.all(Array.from({ length: 6 }, async () => {
       const m = await sharp(p).metadata(), turn = m.orientation >= 5, w = turn ? m.height : m.width, h = turn ? m.width : m.height;
       const v = w >= 600 && !/^(logo|frame)/.test(f) ? [400, 720, 1200].filter((x) => x < w - 60).concat(Math.min(w, 1920)) : [];
       const buf = await fs.promises.readFile(p);
-      for (const x of v) await sharp(buf).rotate().resize(x).webp({ quality: x > 1200 ? 68 : 72, effort: 3 }).toFile(path.join(OUT, `${f.replace(/\.\w+$/, '')}-${x}.webp`));
+      for (const x of v) await sharp(buf).rotate().resize(x).webp({ quality: x > 1200 ? 58 : 60, effort: 5, smartSubsample: true }).toFile(path.join(OUT, `${f.replace(/\.\w+$/, '')}-${x}.webp`));
       S[f] = { at: Math.round(st.mtimeMs), w, h, v }; made++;
     } catch (e) { console.log(f, e.message); }
   }
