@@ -160,3 +160,6 @@ main [hidden] { display: none !important; }
 /* photo credits, required by the free licences */
 .cd-credit { padding-block: 0 28px; font-size: var(--fs-caption); color: var(--ink-600); }
 .cd-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* says where a borrowed photo was taken */
+.cd-card .cd-photo-note { margin: -10px 0 10px; font-size: .75rem; opacity: .75; }
