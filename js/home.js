@@ -226,3 +226,70 @@
     seen.observe(reasons);
   }
 })();
+
+/* Plan your trip: the sea photo moves. A small WebGL picture drawn over the photo ripples the water below the
+   horizon and leaves the sky still. It runs only while on screen; without WebGL, or with reduced motion, the photo stays. */
+(() => {
+  const box = document.querySelector('.hp-sea');
+  const img = box && box.querySelector('img');
+  if (!img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = document.createElement('canvas');
+  const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
+  if (!gl) return;
+  const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(program, s); };
+  const program = gl.createProgram();
+  shader(gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 v; void main() { v = vec2(p.x, -p.y) * .5 + .5; gl_Position = vec4(p, 0., 1.); }');
+  shader(gl.FRAGMENT_SHADER, `precision mediump float;
+    uniform sampler2D photo; uniform vec2 cover; uniform float t; varying vec2 v;
+    void main() {
+      vec2 uv = (v - vec2(.5, .68)) * cover + vec2(.5, .68);
+      float sea = smoothstep(.605, .66, uv.y);
+      float depth = max(uv.y - .6, 0.) / .4;
+      float far = 1. / (depth + .12);                 /* waves are small near the horizon, big up close */
+      float a = sea * (.25 + depth);
+      uv.y += a * (.011 * sin(far * 9. + uv.x * 7. + t * 2.1) + .006 * sin(far * 17. - uv.x * 23. + t * 3.2));
+      uv.x += a * (.008 * sin(far * 6. + uv.x * 13. - t * 1.6) + .004 * sin(uv.y * 90. + t * 2.7));
+      float glint = sea * .035 * sin(far * 11. + uv.x * 31. + t * 2.6) * sin(uv.x * 17. - t * 1.3);
+      gl_FragColor = vec4(texture2D(photo, uv).rgb + glint, 1.);
+    }`);
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const uCover = gl.getUniformLocation(program, 'cover'), uTime = gl.getUniformLocation(program, 't');
+
+  let seen = false, frame = 0, ready = false;
+  const fit = () => {                                  /* same crop as object-fit: cover on the photo */
+    const w = box.clientWidth, h = box.clientHeight, scale = Math.min(1, 1400 / w);
+    canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    const k = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+    gl.uniform2f(uCover, w / (img.naturalWidth * k), h / (img.naturalHeight * k));
+  };
+  const draw = (ms) => {
+    gl.uniform1f(uTime, (ms / 1000) % 600);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    frame = seen ? requestAnimationFrame(draw) : 0;
+  };
+  const start = () => {
+    if (ready || !img.complete || !img.naturalWidth) return;
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
+    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); } catch { return; } // opened as a file: keep the photo
+    ready = true;
+    box.append(canvas);
+    fit();
+    new ResizeObserver(fit).observe(box);
+    if (seen && !frame) frame = requestAnimationFrame(draw);
+  };
+  img.addEventListener('load', start);
+  new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting;
+    start();
+    if (seen && ready && !frame) frame = requestAnimationFrame(draw);
+  }).observe(box);
+})();
