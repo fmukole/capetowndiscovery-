@@ -305,7 +305,7 @@ const R = [
     ['Prince Albert', 'food heritage scenic arts', 'Olives, water furrows and dark skies.', 'A village of white gables and water furrows at the foot of the Swartberg Pass, known for olives, figs and dark night skies.', 'swartberg pass olives stargazing', 'bct_prince_albert.jpg', 'Prince Albert seen from the hillside'],
     ['Matjiesfontein', 'heritage landmarks', 'A Victorian railway village on the N1.', 'A tiny Victorian railway village, built around the Lord Milner Hotel, just off the N1.', 'railway victorian lord milner', 'bct_matjiesfontein.jpg', 'The main road of Matjiesfontein'],
     ['Beaufort West', 'wildlife heritage', 'The gateway to the Karoo National Park.', 'The main stop on the N1 through the Great Karoo, and the gateway to the Karoo National Park. Heart-transplant pioneer Christiaan Barnard was born here.', 'karoo national park barnard'],
-    ['Route 62', 'scenic food wine', 'The inland road through Montagu and Barrydale.', 'Less a place than a road: the inland way east, through Montagu, Barrydale and Calitzdorp. Stop for hot springs, padstals and port.', 'montagu barrydale calitzdorp drive']],
+    ['Route 62', 'scenic food wine', 'The inland road through Montagu and Barrydale.', 'Less a place than a road: the inland way east, through Montagu, Barrydale and Calitzdorp. Stop for hot springs, padstals and port.', 'montagu barrydale calitzdorp drive', 'bct_route62.jpg', 'Route 62 running below red mountain cliffs']],
   lists: {}, tours: [['Route 62 & Oudtshoorn, 3 Days', 'tours/outside-cape-town.html#route-62-oudtshoorn-3-days']], trips: ['trip-route-62'], related: ['garden-route', 'mountain-escapes', 'overberg'] }
 ];
 
