@@ -32,7 +32,7 @@ const ARTICLES = [
   { id: 8, topic: 'culture', date: '27 Dec 2026', slug: 'visiting-a-cape-town-township',
     title: 'You haven’t been to Cape Town until you’ve visited a township',
     excerpt: 'Most of the city’s story is told here. How to go, and how to do it with respect.',
-    card: ['post_langa_street.jpg', 'A street of low houses in Langa under a wide blue sky'],
+    card: ['post_township_hillside.jpg', 'A hillside of small houses and shacks under a cloudy sky'],
     seo: 'Visiting a Cape Town Township: Is It Safe, and How to Go',
     desc: 'Is it safe to visit a township in Cape Town? How to choose a guide, which neighbourhood to see, what to eat, and how to be a good guest.',
     photo: ['bl_khayelitsha_braai.jpg', 'People eating outside a row of braai stands in Khayelitsha'],

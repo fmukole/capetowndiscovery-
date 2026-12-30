@@ -424,3 +424,14 @@
 .ad-small { font-size: 13px; color: #5b6678; }
 @media (max-width: 700px) { .ads-grid { grid-template-columns: 1fr; } }
 .ads .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Home "Partner With Us": blue behind, yellow "What do you offer?" card */
+#partner.pt--light { background: var(--blue-600); color: #fff; }
+#partner.pt--light h2, #partner.pt--light .pt-steps b { color: #fff; }
+#partner.pt--light h2 em { color: var(--amber-500); }
+#partner.pt--light .pt-intro > p, #partner.pt--light .pt-steps li { color: rgba(255,255,255,.9); }
+#partner.pt--light .pt-intro a { color: #fff; text-decoration: underline; }
+#partner.pt--light .pw-panel { background: var(--amber-500); border: 0; color: var(--navy-900); }
+#partner .pw-panel :is(h3, b, svg) { color: var(--navy-900); }
+#partner .pw-panel .pw-cats a { border-bottom-color: rgba(0,24,58,.22); }
+#partner .pw-panel .pw-cats a:hover b { text-decoration: underline; }
