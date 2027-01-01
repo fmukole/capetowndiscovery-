@@ -40,7 +40,6 @@ const crumbs = (l) => `<nav class="cd-crumbs" aria-label="Breadcrumb"><ol>${l.ma
 const cats = (short) => `<ul class="pw-cats">${Object.entries(T.CATEGORIES).map(([k, c]) => `<li><a href="${form({ category: k })}">${svg(c.icon)}<b>${esc(c.name)}</b>${short ? '' : `<span>${esc(c.who)}</span>`}</a></li>`).join('')}</ul>`;
 
 /* ---------- 1. Partner With Us ---------- */
-const plan = (n, who, price, items, mid) => `<article class="plan${mid ? ' plan--mid' : ''}"><h3>${n}</h3><p class="plan-who">${who}</p><p class="plan-price"><b>${price}</b> per month</p><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul><a class="btn btn-outline-dark" href="${form({ plan: n, interest: n === 'Starter' ? '' : n === 'Growth' ? 'featured' : 'premium' })}">Register, ${n} plan</a></article>`;
 write('partner-with-us.html', { title: 'Partner With Us', desc: 'Register your tourism business with Cape Town Discovery: places to stay, tours, transport, restaurants, attractions, wine farms and events. Every application is checked first.', body: `
 <header class="pw-head">
   <div class="container">
@@ -48,7 +47,7 @@ write('partner-with-us.html', { title: 'Partner With Us', desc: 'Register your t
       ${crumbs([['Home', 'index.html'], ['Partner With Us']])}
       <h1>Let travellers find your business</h1>
       <p class="pw-lead">We connect people planning a trip with the hosts, guides, drivers and cooks who make it. Tell us what you offer, and we’ll place it where the right visitors are already looking.</p>
-      <p class="pw-go"><a class="btn btn-primary" href="${form()}">Register your business</a><a href="#membership">See sample costs</a></p>
+      <p class="pw-go"><a class="btn btn-primary" href="${form()}">Register your business</a><a href="#membership">What it costs</a></p>
     </div>
     <img src="images/sw_paternoster_shop.jpg" alt="An old bicycle outside the Oep ve Koep shop in Paternoster, with red shutters and an aloe in flower" width="1100" height="825" fetchpriority="high">
   </div>
@@ -76,31 +75,10 @@ write('partner-with-us.html', { title: 'Partner With Us', desc: 'Register your t
 
 <section class="pw-sec" id="membership">
   <div class="container">
-    <h2 class="sx-h2">Membership</h2>
-    <p class="sx-sample"><strong>Sample prices.</strong> These figures are placeholders and are not yet an offer.</p>
-    <div class="plans">
-      ${plan('Starter', 'For guides and one-vehicle operators', 'R250', ['One listing with 3 photos', 'Enquiries forwarded to you', 'Listed in one category'])}
-      ${plan('Growth', 'For guesthouses and small tour companies', 'R650', ['Listing with 12 photos', 'Listed in up to 3 categories', 'One marked feature each quarter', 'Monthly enquiry report'], 1)}
-      ${plan('Premium', 'For hotels, fleets and larger operators', 'R1 500', ['Unlimited photos and video', 'Every relevant category', 'Marked feature every month', 'Priority support'])}
-    </div>
-  </div>
-</section>
-
-<section class="section section--tint" id="partnership">
-  <div class="container narrow">
-    <h2 class="sx-h2">Partnership costs</h2>
-    <p class="sx-sample"><strong>Sample figures</strong> in South African rand, to be confirmed.</p>
-    <table class="fees">
-      <thead><tr><th scope="col">Item</th><th scope="col">Cost</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Once-off joining fee</th><td>R500</td></tr>
-        <tr><th scope="row">Commission on confirmed bookings</th><td>10%</td></tr>
-        <tr><th scope="row">Featured partner placement</th><td>R900 per month</td></tr>
-        <tr><th scope="row">Photo and video visit</th><td>R1 800 per visit</td></tr>
-        <tr><th scope="row">Annual membership</th><td>Pay 10 months, get 12</td></tr>
-      </tbody>
-    </table>
-    <p class="sx-note">Paid places are always labelled “Featured partner” or “Sponsored”. Would you like to tell a longer story? <a href="${form({ interest: 'editorial' })}">Ask about a sponsored article</a>.</p>
+    <h2>What does it cost?</h2>
+    <p class="pw-in">Applying is free. Tell us about your business and we’ll talk about what suits it. Nothing is charged unless you have agreed to the cost in writing, and paid places are always labelled.</p>
+    <p class="pw-go"><a class="btn btn-primary" href="https://wa.me/${require('../finish/settings.json').whatsapp.replace(/\D/g, '')}" target="_blank" rel="noopener">Talk to us on WhatsApp</a><a href="mailto:${MAIL}">Email us</a></p>
+    <p class="pw-in">Would you like to tell a longer story? <a href="${form({ interest: 'editorial' })}">Ask about a sponsored article</a>.</p>
   </div>
 </section>
 
