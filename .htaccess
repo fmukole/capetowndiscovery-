@@ -1,4 +1,5 @@
 # The same addresses and protections as server/index.js, for a plain web host (Apache or LiteSpeed)
+# Published from GitHub: every push to main updates the live site by itself
 Options -Indexes
 DirectorySlash Off
 DirectoryIndex index.html
