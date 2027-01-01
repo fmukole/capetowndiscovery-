@@ -2,7 +2,7 @@
   "site": "https://capetowndiscovery.com",
   "name": "Cape Town Discovery",
   "note": "site is the real address (owner, 28 December 2026). Paste the full address of each social page, and the WhatsApp number as +27…; empty ones are not shown. ga is the Google Analytics measurement ID (G-…): empty means no analytics and no cookie question. Then run node .claude/build-all.js",
-  "instagram": "",
+  "instagram": "https://www.instagram.com/fmukole/",
   "facebook": "https://www.facebook.com/profile.php?id=61598308860288",
   "youtube": "",
   "tiktok": "",
