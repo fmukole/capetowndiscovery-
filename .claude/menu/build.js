@@ -66,6 +66,7 @@ const BEYOND = grab('<!-- Beyond the Cape menu', '<!-- end of Beyond the Cape me
 const SET = require('../finish/settings.json'), ICONS = {
   Instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>',
   Facebook: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 22v-8h3l.5-3.5H14V8.3c0-1 .4-1.8 1.9-1.8h1.8V3.4c-.4-.1-1.5-.2-2.7-.2-2.8 0-4.5 1.7-4.5 4.6v2.7h-3V14h3v8z"/></svg>',
+  YouTube: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.200 0-7.800.4a2.500 2.500 0 0 0-1.800 1.800C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z"/></svg>',
   TikTok: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.500 3h3.200c.3 2.400 1.900 4 4.300 4.200v3.200c-1.600 0-3-.5-4.300-1.3v6.4a5.900 5.900 0 1 1-5.900-5.900c.3 0 .6 0 .9.1v3.300a2.700 2.700 0 1 0 1.8 2.500z"/></svg>',
 };
 const links = Object.keys(ICONS).filter((n) => SET[n.toLowerCase()]).map((n) => `<a href="${SET[n.toLowerCase()]}" aria-label="${n} (opens in a new tab)" target="_blank" rel="noopener">${ICONS[n]}</a>`).join('');
@@ -140,7 +141,7 @@ ${list.map(([n, u]) => `          <li><a href="${u}">${n}</a></li>`).join('\n')}
         </ul>
       </nav>`).join('\n')}
     </div>
-    <div class="fx-share"><p class="fx-head">Share this page or chat with us</p>${BLOCKS}</div>
+    <div class="fx-share"${SET.ga ? ` data-ga="${SET.ga}"` : ''}><p class="fx-head">Share this page or chat with us</p>${BLOCKS}</div>
     <div class="fx-bottom">
       <span>© 2026 Cape Town Discovery. All rights reserved.</span>
       ${SOCIAL}

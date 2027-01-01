@@ -478,3 +478,52 @@ document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('clic
   b.classList.toggle('is-copied', ok); say.classList.add('is-on');
   setTimeout(() => { b.classList.remove('is-copied'); say.classList.remove('is-on'); say.textContent = ''; }, 2500);
 }));
+
+/* ---------- Analytics: Google Analytics, only after the visitor allows it. The ID comes from .claude/finish/settings.json ---------- */
+const gaHolder = document.querySelector('[data-ga]');
+if (gaHolder) {
+  const id = gaHolder.dataset.ga, KEY = 'ctd-cookies';
+  const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  let on = false;
+  const track = (name, data) => { if (on) window.gtag('event', name, data); };
+  const start = () => {
+    on = true;
+    window['ga-disable-' + id] = false;
+    if (window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    // the part after # stays private: the Trip Planner keeps a visitor's answers there
+    window.gtag('config', id, { page_location: location.origin + location.pathname + location.search });
+    const s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.append(s);
+  };
+  const ask = () => {
+    if (document.querySelector('.ck')) return;
+    const box = document.createElement('div');
+    box.className = 'ck'; box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Cookie choice');
+    box.innerHTML = '<p>May we use Google Analytics cookies to see which pages help visitors?</p><button type="button" class="btn btn-primary" data-yes>Allow</button><button type="button" class="btn btn-outline-dark" data-no>No thanks</button>';
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const yes = b.hasAttribute('data-yes');
+      try { localStorage.setItem(KEY, yes ? 'yes' : 'no'); } catch (err) { /* asked again next time */ }
+      if (yes) start(); else { on = false; window['ga-disable-' + id] = true; }
+      box.remove();
+    });
+    document.body.append(box);
+  };
+  if (read() === 'yes') start(); else if (read() !== 'no') ask();
+  document.querySelectorAll('[data-cookie-choice]').forEach((b) => b.addEventListener('click', ask));
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const h = a.getAttribute('href');
+    if (h.startsWith('https://wa.me/')) track('contact_click', { method: 'whatsapp' });
+    else if (h.startsWith('tel:')) track('contact_click', { method: 'phone' });
+    else if (h.startsWith('mailto:')) track('contact_click', { method: 'email' });
+  });
+  const form = document.getElementById('contactForm');
+  if (form) form.addEventListener('submit', (e) => track('enquiry_send', { method: e.submitter && e.submitter.value === 'whatsapp' ? 'whatsapp' : 'email' }));
+}

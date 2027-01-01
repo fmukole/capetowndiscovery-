@@ -41,3 +41,7 @@ footer.fx--tone::before { display: none; }
 .fx-share .sb svg { width: 24px; height: 24px; }
 .fx-share + .fx-bottom { margin-top: 24px; }
 @media (max-width: 480px) { .fx-share .sb { width: 100%; } .fx-share .sb a, .fx-share .sb button { flex: 1 1 0; width: auto; min-width: 0; height: 40px; } .fx-share .sb svg { width: 20px; height: 20px; } }
+
+/* Cookie question (shown only when analytics is switched on) */
+.ck { position: fixed; z-index: 290; left: 16px; right: 16px; bottom: 16px; max-width: 560px; margin: 0 auto; padding: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #fff; color: var(--navy-900); border: 1px solid var(--navy-900); border-radius: 16px; box-shadow: 0 8px 30px rgba(0, 0, 0, .25); }
+.ck p { flex: 1 1 100%; margin: 0; }

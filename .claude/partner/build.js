@@ -193,16 +193,17 @@ write('partner-with-us/register.html', { title: 'Register Your Tourism Business'
 </div>` });
 
 /* ---------- 3. Privacy and Terms ---------- */
+const GA = require('../finish/settings.json').ga; // the analytics wording appears only once an ID is filled in
 write('privacy-and-terms.html', { title: 'Privacy Policy and Terms', desc: 'What Cape Town Discovery does with personal information, your rights, and the terms for travellers and for tourism businesses that register.', body: `
 <div class="rg"><div class="container pw-text">
   ${crumbs([['Home', 'index.html'], ['Privacy and Terms']])}
   <h1>Privacy policy and terms</h1>
-  <p class="pw-lead">In plain words: what we do with your details, and what you can expect from us. Last changed on 27 December 2026.</p>
+  <p class="pw-lead">In plain words: what we do with your details, and what you can expect from us. Last changed on 1 January 2027.</p>
 
   <h2 id="privacy">Privacy policy</h2>
   <p>We follow South Africa’s Protection of Personal Information Act (POPIA). Questions and requests go to <a href="mailto:${MAIL}">${MAIL}</a>.</p>
   <h3>If you visit the site</h3>
-  <p>You don’t need an account, and we don’t use advertising or tracking cookies. Your trip plan, your travel dates and your checklist are kept in your own browser. The map on our contact page comes from Google and videos may come from YouTube; both have their own privacy rules.</p>
+  <p>You don’t need an account, and ${GA ? 'we don’t use advertising cookies. If you allow it, Google Analytics sets cookies and tells us which pages are visited and which contact buttons are used. Nothing is sent to it unless you allow it. <button type="button" data-cookie-choice>Change your cookie choice</button>.' : 'we don’t use advertising or tracking cookies.'} Your trip plan, your travel dates and your checklist are kept in your own browser. The map on our contact page comes from Google and videos may come from YouTube; both have their own privacy rules.</p>
   <h3>If you register a business</h3>
   <p>We keep what you type into the form: the business details, the contact person’s name, position, email and phone, any licence number, and your photos. We use them to check your application, to contact you about it and, if we both agree, to publish your listing.</p>
   <h3>What becomes public</h3>
