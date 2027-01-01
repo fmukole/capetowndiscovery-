@@ -54,3 +54,6 @@
 [hidden] { display: none !important; }
 @media (max-width: 860px) { .pw-head .container { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 620px) { .rg-grid, .rg-cats, .rg-ticks { grid-template-columns: minmax(0, 1fr); } .rg-send .btn { width: 100%; } }
+
+/* the sign-up form shows one way of sending or the other */
+#regForm [hidden] { display: none; }

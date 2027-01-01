@@ -1,9 +1,10 @@
-// The registration form for tourism businesses: opens on the right category, makes photos lighter, sends, and says honestly what happened
+// The registration form for tourism businesses: opens on the right category and sends. On a plain web host it writes a WhatsApp message or an email;
+// where the server in server/ is running it sends the application there, with photos
 (() => {
   const form = document.getElementById('regForm'); if (!form) return;
   const $ = (s, e = form) => e.querySelector(s), $$ = (s, e = form) => [...e.querySelectorAll(s)], q = new URLSearchParams(location.search);
-  const status = $('[data-status]'), button = $('[type="submit"]'), pick = $('#r-photos'), shown = $('[data-photos]');
-  let pass = '', photos = [], busy = false;
+  const status = $('[data-status]'), copy = $('[data-copy]'), pick = $('#r-photos'), shown = $('[data-photos]');
+  let pass = '', server = false, photos = [], busy = false;
   const getPass = () => fetch('../api/providers/pass').then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => { pass = d.pass; }).catch(() => { pass = ''; });
 
   /* the category of the invitation the visitor came from; it can always be changed */
@@ -62,12 +63,46 @@
     return errors;
   };
 
+  /* the answers as a plain message, in the order they are asked */
+  const message = () => {
+    const words = (el) => { const c = el.cloneNode(true); c.querySelectorAll('i, svg').forEach((x) => x.remove()); return c.textContent.trim(); };
+    const ticked = (name) => $$(`[name="${name}"]:checked`).map((f) => words(f.closest('label'))).join(', ');
+    const lines = ['New business registration', '', 'Category: ' + ticked('category')];
+    $$('.rg-f input, .rg-f select, .rg-f textarea').forEach((f) => {
+      if (f.disabled || f.type === 'file' || !f.value.trim()) return;
+      lines.push(words($(`label[for="${f.id}"]`)) + ': ' + (f.tagName === 'SELECT' ? f.options[f.selectedIndex].text : f.value.trim()));
+    });
+    lines.push('Places: ' + ticked('places'));
+    if (ticked('also')) lines.push('Also fits: ' + ticked('also'));
+    if (plan) lines.push('Looked at plan: ' + plan);
+    lines.push('', 'These details are true, and I agree to the privacy policy and terms.');
+    return lines.join('\n');
+  };
+  const put = async (text) => { try { await navigator.clipboard.writeText(text); return true; } catch (err) { return false; } };
+  const direct = async (by) => {
+    const text = message(), mail = form.dataset.email;
+    copy.hidden = false;
+    copy.onclick = async () => say(await put(text) ? 'Copied. You can paste it into any email or chat.' : 'We could not copy it. Please email ' + mail + '.');
+    if (by !== 'email') {
+      window.open('https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      return say('WhatsApp is opening with your application. Attach any photos, then press send there to reach us.');
+    }
+    const start = 'mailto:' + mail + '?subject=' + encodeURIComponent('Business registration: ' + form.elements.business.value.trim()) + '&body=';
+    let href = start + encodeURIComponent(text.replace(/\n/g, '\r\n'));
+    const long = href.length > 1900; // email programs cut off longer addresses
+    if (long) href = start + encodeURIComponent(await put(text) ? 'Please paste your application here (it is already copied).' : 'Please type your details here.');
+    location.href = href;
+    say((long ? 'Your email is opening. Paste your application into it, add any photos, then press send.' : 'Your email is opening with your application. Add any photos, then press send.') + ' If nothing opens, copy your application and send it to ' + mail + '.');
+  };
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault(); if (busy) return;
     $$('[data-error]').forEach((x) => clear(x.dataset.error)); const errors = check(); if (Object.keys(errors).length) return show(errors);
+    if (!server) return direct(e.submitter && e.submitter.value);
     const d = new FormData(form), text = Object.fromEntries([...d].filter(([k, v]) => typeof v === 'string' && !/^(also|places|consent|truth)$|^detail-/.test(k)));
     const details = {}; for (const [k, v] of d) if (k.startsWith('detail-')) details[k.slice(7)] = v;
-    busy = true; button.disabled = true; say('Sending…');
+    const buttons = $$('[type="submit"]');
+    busy = true; buttons.forEach((b) => { b.disabled = true; }); say('Sending…');
     const again = 'Not sent. Your answers are still here, so please try again in a moment, or email info@capetowndiscovery.com.';
     try {
       if (!pass) await getPass(); if (!pass) throw 0;
@@ -79,7 +114,10 @@
       }
       if (a.renew) await getPass();
       if (a.errors) show(a.errors); else say(a.error ? a.error + ' Nothing has been sent.' : again, true);
-    } catch (x) { say(again, true); } finally { busy = false; button.disabled = false; }
+    } catch (x) { say(again, true); } finally { busy = false; buttons.forEach((b) => { b.disabled = false; }); }
   });
-  getPass();
+  getPass().then(() => {
+    if (!pass) return;
+    server = true; $$('[data-direct]').forEach((x) => { x.hidden = true; }); $$('[data-server]').forEach((x) => { x.hidden = false; });
+  });
 })();

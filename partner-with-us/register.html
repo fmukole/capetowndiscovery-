@@ -183,7 +183,7 @@
     <p class="pw-lead">About ten minutes. It is free to apply, we read every application ourselves, and nothing appears on the site until we have both agreed.</p>
     <p class="rg-note" data-plan-note hidden>You looked at the <b></b> plan. Its price is a sample, so we will confirm the real cost with you first.</p>
     <noscript><p class="rg-note">This form needs JavaScript. You can email us instead: <a href="mailto:info@capetowndiscovery.com">info@capetowndiscovery.com</a>.</p></noscript>
-    <form id="regForm" novalidate>
+    <form id="regForm" novalidate data-email="info@capetowndiscovery.com" data-wa="27786689387">
       <fieldset>
         <legend>1. What do you offer?</legend>
         <p class="rg-hint" data-came hidden>We chose this from the page you came from. You can change it.</p>
@@ -252,7 +252,8 @@
         <div class="rg-grid">
           <div class="rg-f"><label for="r-interest">What would you like?</label><select id="r-interest" name="interest" aria-describedby="r-int-h"><option value="free">A free listing</option><option value="featured">A featured listing</option><option value="premium">A premium profile</option><option value="sponsored">A sponsored place on a page</option><option value="promotion">Promotion of my business or destination</option><option value="editorial">A sponsored article or business story</option></select><p class="rg-hint" id="r-int-h">Nothing is charged through this form.</p></div>
           <div class="rg-f"><label for="r-licence"><span data-licence>Licence or registration number</span> <i>(if you have one)</i></label><input id="r-licence" name="licence" type="text" maxlength="200"></div>
-          <div class="rg-f rg-wide"><label for="r-photos">Photos or logo <i>(up to five)</i></label><input id="r-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="r-ph-h r-ph-e"><p class="rg-hint" id="r-ph-h">JPG, PNG or WebP. Send only photos you have the right to use.</p><p class="rg-e" id="r-ph-e" data-error="photos" role="alert"></p><ul class="rg-photos" data-photos></ul></div>
+          <p class="rg-hint rg-wide" data-direct>Photos or a logo? Attach them to your WhatsApp message or email before you send it. Send only photos you have the right to use.</p>
+          <div class="rg-f rg-wide" data-server hidden><label for="r-photos">Photos or logo <i>(up to five)</i></label><input id="r-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="r-ph-h r-ph-e"><p class="rg-hint" id="r-ph-h">JPG, PNG or WebP. Send only photos you have the right to use.</p><p class="rg-e" id="r-ph-e" data-error="photos" role="alert"></p><ul class="rg-photos" data-photos></ul></div>
         </div>
       </fieldset>
       <div class="rg-hide" aria-hidden="true"><label>Company fax<input type="text" name="company_fax" tabindex="-1" autocomplete="off"></label></div>
@@ -260,7 +261,9 @@
         <legend>7. Agree and send</legend>
         <label class="rg-yes"><input type="checkbox" name="truth" required aria-describedby="r-truth-e"><span>These details are true, and I may act for this business.</span></label><p class="rg-e" id="r-truth-e" data-error="truth"></p>
         <label class="rg-yes"><input type="checkbox" name="consent" required aria-describedby="r-consent-e"><span>I agree to the <a href="../privacy-and-terms.html#privacy" target="_blank">privacy policy</a> and the <a href="../privacy-and-terms.html#terms" target="_blank">terms</a>. You may contact me about this application.</span></label><p class="rg-e" id="r-consent-e" data-error="consent"></p>
-        <div class="rg-send"><button type="submit" class="btn btn-primary">Send application</button><p role="status" data-status></p></div>
+        <p class="rg-hint" data-direct>This writes your answers into a WhatsApp message or an email. Nothing reaches us until you press send there.</p>
+        <div class="rg-send"><button type="submit" class="btn btn-primary" value="whatsapp" data-direct>Send by WhatsApp</button><button type="submit" class="btn btn-outline-dark" value="email" data-direct>Send by email</button><button type="submit" class="btn btn-primary" value="server" data-server hidden>Send application</button><p role="status" data-status></p></div>
+        <button type="button" class="rg-same" data-copy hidden>Copy my application</button>
       </fieldset>
     </form>
   </div>

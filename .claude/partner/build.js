@@ -128,7 +128,7 @@ write('partner-with-us/register.html', { title: 'Register Your Tourism Business'
     <p class="pw-lead">About ten minutes. It is free to apply, we read every application ourselves, and nothing appears on the site until we have both agreed.</p>
     <p class="rg-note" data-plan-note hidden>You looked at the <b></b> plan. Its price is a sample, so we will confirm the real cost with you first.</p>
     <noscript><p class="rg-note">This form needs JavaScript. You can email us instead: <a href="mailto:${MAIL}">${MAIL}</a>.</p></noscript>
-    <form id="regForm" novalidate>
+    <form id="regForm" novalidate data-email="${MAIL}" data-wa="${require('../finish/settings.json').whatsapp.replace(/\D/g, '')}">
       <fieldset>
         <legend>1. What do you offer?</legend>
         <p class="rg-hint" data-came hidden>We chose this from the page you came from. You can change it.</p>
@@ -169,7 +169,8 @@ write('partner-with-us/register.html', { title: 'Register Your Tourism Business'
         <div class="rg-grid">
           <div class="rg-f"><label for="r-interest">What would you like?</label><select id="r-interest" name="interest" aria-describedby="r-int-h">${Object.entries(T.INTERESTS).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select><p class="rg-hint" id="r-int-h">Nothing is charged through this form.</p></div>
           <div class="rg-f"><label for="r-licence"><span data-licence>Licence or registration number</span> <i>(if you have one)</i></label><input id="r-licence" name="licence" type="text" maxlength="200"></div>
-          <div class="rg-f rg-wide"><label for="r-photos">Photos or logo <i>(up to five)</i></label><input id="r-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="r-ph-h r-ph-e"><p class="rg-hint" id="r-ph-h">JPG, PNG or WebP. Send only photos you have the right to use.</p><p class="rg-e" id="r-ph-e" data-error="photos" role="alert"></p><ul class="rg-photos" data-photos></ul></div>
+          <p class="rg-hint rg-wide" data-direct>Photos or a logo? Attach them to your WhatsApp message or email before you send it. Send only photos you have the right to use.</p>
+          <div class="rg-f rg-wide" data-server hidden><label for="r-photos">Photos or logo <i>(up to five)</i></label><input id="r-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="r-ph-h r-ph-e"><p class="rg-hint" id="r-ph-h">JPG, PNG or WebP. Send only photos you have the right to use.</p><p class="rg-e" id="r-ph-e" data-error="photos" role="alert"></p><ul class="rg-photos" data-photos></ul></div>
         </div>
       </fieldset>
       <div class="rg-hide" aria-hidden="true"><label>Company fax<input type="text" name="company_fax" tabindex="-1" autocomplete="off"></label></div>
@@ -177,7 +178,9 @@ write('partner-with-us/register.html', { title: 'Register Your Tourism Business'
         <legend>7. Agree and send</legend>
         <label class="rg-yes"><input type="checkbox" name="truth" required aria-describedby="r-truth-e"><span>These details are true, and I may act for this business.</span></label><p class="rg-e" id="r-truth-e" data-error="truth"></p>
         <label class="rg-yes"><input type="checkbox" name="consent" required aria-describedby="r-consent-e"><span>I agree to the <a href="privacy-and-terms.html#privacy" target="_blank">privacy policy</a> and the <a href="privacy-and-terms.html#terms" target="_blank">terms</a>. You may contact me about this application.</span></label><p class="rg-e" id="r-consent-e" data-error="consent"></p>
-        <div class="rg-send"><button type="submit" class="btn btn-primary">Send application</button><p role="status" data-status></p></div>
+        <p class="rg-hint" data-direct>This writes your answers into a WhatsApp message or an email. Nothing reaches us until you press send there.</p>
+        <div class="rg-send"><button type="submit" class="btn btn-primary" value="whatsapp" data-direct>Send by WhatsApp</button><button type="submit" class="btn btn-outline-dark" value="email" data-direct>Send by email</button><button type="submit" class="btn btn-primary" value="server" data-server hidden>Send application</button><p role="status" data-status></p></div>
+        <button type="button" class="rg-same" data-copy hidden>Copy my application</button>
       </fieldset>
     </form>
   </div>
@@ -205,11 +208,11 @@ write('privacy-and-terms.html', { title: 'Privacy Policy and Terms', desc: 'What
   <h3>If you visit the site</h3>
   <p>You don’t need an account, and ${GA ? 'we don’t use advertising cookies. If you allow it, Google Analytics sets cookies and tells us which pages are visited and which contact buttons are used. Nothing is sent to it unless you allow it. <button type="button" data-cookie-choice>Change your cookie choice</button>.' : 'we don’t use advertising or tracking cookies.'} Your trip plan, your travel dates and your checklist are kept in your own browser. The map on our contact page comes from Google and videos may come from YouTube; both have their own privacy rules.</p>
   <h3>If you register a business</h3>
-  <p>We keep what you type into the form: the business details, the contact person’s name, position, email and phone, any licence number, and your photos. We use them to check your application, to contact you about it and, if we both agree, to publish your listing.</p>
+  <p>The form writes your answers into a WhatsApp message or an email, which you send to us yourself; WhatsApp and your email provider have their own privacy rules. We keep what you send: the business details, the contact person’s name, position, email and phone, any licence number, and your photos. We use them to check your application, to contact you about it and, if we both agree, to publish your listing.</p>
   <h3>What becomes public</h3>
   <p>Nothing, until we have approved the business and agreed it with you. Then visitors see the business name, description, services, town, website and photos. We never publish the contact person’s details, the licence number, the business email or the phone numbers. Visitors ask through us.</p>
   <h3>Who sees it</h3>
-  <p>Applications are stored apart from the public site, and only the people who run Cape Town Discovery can open them. We don’t sell your details.</p>
+  <p>Applications are kept apart from the public site, and only the people who run Cape Town Discovery can open them. We don’t sell your details.</p>
   <h3>Your rights</h3>
   <ul><li>Ask what we hold about you, and get a copy.</li><li>Ask us to correct it.</li><li>Ask us to delete it, or withdraw your agreement at any time.</li><li>Complain to the <a href="https://inforegulator.org.za/" target="_blank" rel="noopener">Information Regulator</a>.</li></ul>
 
