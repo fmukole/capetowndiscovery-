@@ -138,3 +138,6 @@
   .tr-ways button:last-child > img { aspect-ratio: 3 / 1; }
 }
 @media (prefers-reduced-motion: reduce) { .tr-groups li, .tr-ways button { transition: none; } .tr-groups li:hover { transform: none; } }
+
+/* the page’s subject, as a small label inside the main heading */
+.tr-hero h1 .tr-kicker { display: block; margin-bottom: 12px; font-family: "DM Sans", sans-serif; font-size: var(--fs-label); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }

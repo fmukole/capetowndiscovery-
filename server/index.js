@@ -23,6 +23,7 @@ http.createServer(async (req, res) => {
   let url, p; try { url = new URL(req.url, 'http://x'); p = decodeURIComponent(url.pathname); } catch (e) { res.writeHead(400); return res.end(); }
   if (await providers.handle(req, res, url)) return;
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
+  if (/^\/blog\/?$/.test(p)) { res.writeHead(301, { Location: '/stories.html' }); return res.end(); }
   const hit = find(p), always = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' };
   if (!hit) { const f = path.join(root, '404.html'); res.writeHead(404, { 'Content-Type': types['.html'], ...always }); return res.end(fs.existsSync(f) ? fs.readFileSync(f) : 'Not found'); }
   /* /partner-with-us/ and /partner-with-us are one page; without the slash its links stay right */

@@ -156,7 +156,7 @@ write(HUB, { title: 'Cape Town Tours: City, Day Trips, Townships and Southern Af
   ${photo('hero', 1920, 1000, ' fetchpriority="high"')}
   <div class="container">
     ${crumbs(CRUMB())}
-    <h1>Where to, and how?</h1>
+    <h1><span class="tr-kicker">Cape Town tours</span> Where to, and how?</h1>
     <p>Pick a place, or pick a way to travel. Walk it, sail it, fly it, or let someone else drive.</p>
     <div class="tr-btns"><a class="btn btn-primary" href="#where">Choose a place</a><a class="btn btn-amber" href="#how">Choose how to travel</a></div>
   </div>

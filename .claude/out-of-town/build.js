@@ -260,7 +260,7 @@ used = new Set();
 </section>
 CREDITS`;
   const desc = 'Discover destinations outside Cape Town, from the Cape Winelands and West Coast to the Overberg, Whale Coast and surrounding mountain escapes. Find attractions, activities, day trips and local tourism businesses.';
-  write(MAIN, { title: 'Out of Cape Town | Discover the Surrounding Cape & Beyond', desc, tint: 'var(--tint-sea)', js: true, body: body.replace('CREDITS', ''),
+  write(MAIN, { title: 'Day Trips from Cape Town | Out of Cape Town', desc, tint: 'var(--tint-sea)', js: true, body: body.replace('CREDITS', ''),
     ld: [{ '@type': 'CollectionPage', name: 'Out of Cape Town', description: desc, breadcrumb: { '@id': '#breadcrumb' }, mainEntity: { '@id': '#list' } }, crumbLd(crumb),
       { '@type': 'ItemList', '@id': '#list', itemListElement: R.map((r, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'TouristDestination', name: r.name, description: r.card } })) },
       ...EVENTS.filter((e) => e[1]).map((e) => { const [a, b] = e[8].split('/'); return { '@type': 'Event', name: e[2], startDate: a, endDate: b, eventStatus: 'https://schema.org/EventScheduled', location: { '@type': 'Place', name: e[3], address: { '@type': 'PostalAddress', addressRegion: 'Western Cape', addressCountry: 'ZA' } } }; })] });
